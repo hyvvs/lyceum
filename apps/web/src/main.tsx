@@ -1,3 +1,4 @@
+import { Button, GlassPanel } from "@lyceum/ui";
 import { RouterProvider } from "@tanstack/react-router";
 import { Component, type ErrorInfo, type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
@@ -10,6 +11,20 @@ import { createTranslations } from "./i18n";
 import { applyPreferences, readPreferences } from "./preferences";
 import { ErrorScreen, router } from "./router";
 import { PreferenceProvider } from "./settings";
+import { usePwaUpdate } from "./use-pwa-update";
+
+function PwaUpdateNotice() {
+  const { needsRefresh, update } = usePwaUpdate();
+  if (!needsRefresh) return null;
+  return (
+    <output className="lyceum-update-notice">
+      <GlassPanel level="floating">
+        <p>An updated Lyceum app is available. Finish what you're doing before applying it.</p>
+        <Button onClick={update}>Update when ready</Button>
+      </GlassPanel>
+    </output>
+  );
+}
 
 // Vite eliminates this branch and its Tauri API chunk from ordinary browser
 // builds. The native app uses a separately hardened desktop CSP build.
@@ -60,6 +75,7 @@ async function start() {
         <ApplicationBoundary>
           <PreferenceProvider>
             <RouterProvider router={router} />
+            <PwaUpdateNotice />
           </PreferenceProvider>
         </ApplicationBoundary>
       </I18nextProvider>

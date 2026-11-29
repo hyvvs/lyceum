@@ -70,21 +70,81 @@ test("live Study session opens from the implemented Today action", async ({ page
   await expect(page.getByTestId("lyceum-study-session")).toBeVisible();
 });
 
-test("legacy Workbox cache and worker are retired rather than reused", async ({ page }) => {
+test("browser PWA restores a bounded offline shell without caching learner/API data", async ({
+  page,
+  context,
+}) => {
+  await page.addInitScript(() => {
+    // Seed the predecessor's private cache before first worker activation.
+    if (!sessionStorage.getItem("lyceum-legacy-cache-seeded")) {
+      sessionStorage.setItem("lyceum-legacy-cache-seeded", "1");
+      void caches.open("lyceum-deprecated-shell");
+    }
+  });
   await page.goto("/");
   await page.evaluate(async () => {
-    const legacy = await caches.open("workbox-precache-v2-obsolete");
-    await legacy.put("/old-application.js", new Response("old application"));
+    const unrelated = await caches.open("unrelated-origin-cache");
+    await unrelated.put("/unrelated-marker.txt", new Response("unrelated"));
   });
-  await page.reload();
-  await expect.poll(() => page.evaluate(async () => caches.keys())).toEqual([]);
-  await page.evaluate(() => navigator.serviceWorker.register("/sw.js", { scope: "/" }));
   await expect
     .poll(() =>
-      page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length),
+      page.evaluate(async () => {
+        const registration = await navigator.serviceWorker.getRegistration("/");
+        return Boolean(registration?.active);
+      }),
     )
-    .toBe(0);
-  await expect.poll(() => page.evaluate(async () => caches.keys())).toEqual([]);
+    .toBe(true);
+  await expect
+    .poll(() =>
+      page.evaluate(async () => (await caches.keys()).some((name) => name.includes("precache"))),
+    )
+    .toBe(true);
+  await expect
+    .poll(() =>
+      page.evaluate(async () => (await caches.keys()).includes("lyceum-deprecated-shell")),
+    )
+    .toBe(false);
+  await expect
+    .poll(() => page.evaluate(async () => (await caches.keys()).includes("unrelated-origin-cache")))
+    .toBe(true);
+  const manifest = await page.request.get("/manifest.webmanifest");
+  expect(manifest.status()).toBe(200);
+  const entry = await manifest.json();
+  expect(entry.display).toBe("standalone");
+
+  // A fresh navigation acquires control; an offline navigation to a real route
+  // then uses only the immutable same-origin app-shell precache.
+  await page.reload();
+  await expect
+    .poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)))
+    .toBe(true);
+  await context.setOffline(true);
+  await page.goto("/study?checkpoint=apply");
+  await expect(page.getByTestId("lyceum-study-session")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Try the same move again." })).toBeVisible();
+  await context.setOffline(false);
+  await page.evaluate(async () => {
+    await Promise.all([
+      fetch("/api/synthetic-learner-private").catch(() => null),
+      fetch("/provider/synthetic-model-credentials").catch(() => null),
+    ]);
+  });
+  const keys = await page.evaluate(async () => caches.keys());
+  expect(keys.length).toBeGreaterThan(0);
+  expect(keys.every((name) => name.includes("precache") || name === "unrelated-origin-cache")).toBe(
+    true,
+  );
+  const cachedUrls = await page.evaluate(async () => {
+    const entries: string[] = [];
+    for (const name of await caches.keys()) {
+      const cache = await caches.open(name);
+      for (const request of await cache.keys()) entries.push(request.url);
+    }
+    return entries;
+  });
+  expect(cachedUrls.some((url) => /\/api\/|\/provider\/|\/auth\/|\/private\//.test(url))).toBe(
+    false,
+  );
 });
 
 test("responsive and contrast fallbacks keep real Today accessible", async ({ page }) => {

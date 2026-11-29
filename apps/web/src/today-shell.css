@@ -302,3 +302,22 @@ a {
     transform: none;
   }
 }
+/* Conditional browser SW consent UI. Not rendered in the normal approved Today
+ * snapshot and never bundled in native mode. It reuses shared glass material. */
+.lyceum-update-notice {
+  position: fixed;
+  z-index: 80;
+  bottom: max(var(--space-5), env(safe-area-inset-bottom));
+  inset-inline-end: var(--space-5);
+  max-width: min(410px, calc(100vw - 2 * var(--space-4)));
+}
+.lyceum-update-notice .lyceum-glass-panel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+.lyceum-update-notice p {
+  margin: 0;
+  color: var(--text-1);
+  line-height: 1.5;
+}
