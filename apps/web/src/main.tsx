@@ -1,20 +1,33 @@
+import { Button, GlassPanel } from "@lyceum/ui";
 import { RouterProvider } from "@tanstack/react-router";
 import { Component, type ErrorInfo, type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { I18nextProvider } from "react-i18next";
 import "@lyceum/ui/glass.css";
-import "./shell.css";
-import "./shell-navigation.css";
-import "./shell-panels.css";
-import "./shell-settings.css";
-import "./responsive.css";
+import "./today-shell.css";
+import "./today-dashboard.css";
+import "./study-session.css";
 import { createTranslations } from "./i18n";
 import { applyPreferences, readPreferences } from "./preferences";
 import { ErrorScreen, router } from "./router";
 import { PreferenceProvider } from "./settings";
+import { usePwaUpdate } from "./use-pwa-update";
 
-// Vite eliminates this branch and its Tauri API chunk from ordinary browser/
-// PWA builds. The native app uses a separately hardened desktop CSP build.
+function PwaUpdateNotice() {
+  const { needsRefresh, update } = usePwaUpdate();
+  if (!needsRefresh) return null;
+  return (
+    <output className="lyceum-update-notice">
+      <GlassPanel level="floating">
+        <p>An updated Lyceum app is available. Finish what you're doing before applying it.</p>
+        <Button onClick={update}>Update when ready</Button>
+      </GlassPanel>
+    </output>
+  );
+}
+
+// Vite eliminates this branch and its Tauri API chunk from ordinary browser
+// builds. The native app uses a separately hardened desktop CSP build.
 if (import.meta.env.MODE === "desktop") {
   const verifyNativeBridge = () => {
     void import("./desktop-native").then(({ verifyDesktopIpc }) => verifyDesktopIpc());
@@ -62,6 +75,7 @@ async function start() {
         <ApplicationBoundary>
           <PreferenceProvider>
             <RouterProvider router={router} />
+            <PwaUpdateNotice />
           </PreferenceProvider>
         </ApplicationBoundary>
       </I18nextProvider>

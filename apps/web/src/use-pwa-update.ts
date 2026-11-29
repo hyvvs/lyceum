@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-/** Native SW registration avoids introducing a new workbox-window direct runtime dependency. */
+/** Browser-only, consent-based service worker updates; never loaded in Tauri. */
 export function usePwaUpdate(): { needsRefresh: boolean; update: () => void } {
   const [needsRefresh, setNeedsRefresh] = useState(false);
   const registration = useRef<ServiceWorkerRegistration | null>(null);
@@ -14,45 +14,47 @@ export function usePwaUpdate(): { needsRefresh: boolean; update: () => void } {
       !("serviceWorker" in navigator)
     )
       return;
+
     let active = true;
-    let detachListeners: (() => void) | null = null;
+    let removeListeners: (() => void) | null = null;
     void navigator.serviceWorker
       .register("/sw.js", { scope: "/" })
       .then((service) => {
         if (!active) return;
         registration.current = service;
-        const promptIfWaiting = () => {
+        const showIfWaiting = () => {
           if (service.waiting && navigator.serviceWorker.controller) setNeedsRefresh(true);
         };
-        let removeStateListener: (() => void) | null = null;
+        let removeInstalling: (() => void) | null = null;
         const onUpdateFound = () => {
-          removeStateListener?.();
+          removeInstalling?.();
           const installing = service.installing;
           if (!installing) return;
           const onStateChange = () => {
-            if (installing.state === "installed") promptIfWaiting();
+            if (installing.state === "installed") showIfWaiting();
             if (installing.state === "activated" || installing.state === "redundant") {
-              removeStateListener?.();
-              removeStateListener = null;
+              removeInstalling?.();
+              removeInstalling = null;
             }
           };
           installing.addEventListener("statechange", onStateChange);
-          removeStateListener = () => installing.removeEventListener("statechange", onStateChange);
+          removeInstalling = () => installing.removeEventListener("statechange", onStateChange);
         };
         service.addEventListener("updatefound", onUpdateFound);
-        detachListeners = () => {
+        removeListeners = () => {
           service.removeEventListener("updatefound", onUpdateFound);
-          removeStateListener?.();
+          removeInstalling?.();
         };
-        promptIfWaiting();
+        showIfWaiting();
         if (service.installing) onUpdateFound();
       })
       .catch(() => {
-        /* Offline/browser-blocked SW is a supported shell fallback. */
+        // Unsupported or blocked service workers must not prevent web startup.
       });
+
     return () => {
       active = false;
-      detachListeners?.();
+      removeListeners?.();
       controllerCleanup.current?.();
       controllerCleanup.current = null;
       updatePending.current = false;

@@ -2,9 +2,64 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
 
+/** The browser uses a bounded static offline shell; native never bundles a
+ * service worker or web install manifest. No runtime caching of learner data. */
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
+    ...(mode === "desktop"
+      ? []
+      : [
+          VitePWA({
+            registerType: "prompt",
+            // Registration is owned by the same conditional in-app update
+            // prompt used by the accepted M0-004 shell, never auto-activate.
+            injectRegister: null,
+            includeAssets: ["icons/icon-192.png", "icons/icon-512.png"],
+            manifest: {
+              name: "Lyceum — your private learning space",
+              short_name: "Lyceum",
+              description: "An on-device-first, accessible study workspace.",
+              start_url: "/",
+              scope: "/",
+              display: "standalone",
+              background_color: "#101722",
+              theme_color: "#101722",
+              icons: [
+                {
+                  src: "/icons/icon-192.png",
+                  sizes: "192x192",
+                  type: "image/png",
+                  purpose: "any maskable",
+                },
+                {
+                  src: "/icons/icon-512.png",
+                  sizes: "512x512",
+                  type: "image/png",
+                  purpose: "any maskable",
+                },
+              ],
+            },
+            workbox: {
+              globPatterns: ["**/*.{js,css,html,svg,png,webp,webmanifest}"],
+              globIgnores: ["**/*.map"],
+              maximumFileSizeToCacheInBytes: 2_000_000,
+              cleanupOutdatedCaches: true,
+              // Remove Lyceum-only caches from the temporary no-PWA migration.
+              // Workbox owns its own versioned precache, and no learner/API
+              // responses are stored by this worker.
+              importScripts: ["legacy-cache-cleanup.js"],
+              skipWaiting: false,
+              clientsClaim: false,
+              runtimeCaching: [],
+              navigateFallback: "/index.html",
+              // Workbox matches pathname PLUS search. Preserve actual
+              // checkpoint deep links while never opening private paths.
+              navigateFallbackAllowlist: [/^\/(?:\?.*)?$/, /^\/study\/?(?:\?.*)?$/],
+              navigateFallbackDenylist: [/^\/(?:api|auth|uploads|private|provider|sync)(?:\/|$)/],
+            },
+          }),
+        ]),
     {
       name: "lyceum-production-csp",
       apply: "build",
@@ -35,51 +90,6 @@ export default defineConfig(({ mode }) => ({
         ];
       },
     },
-    ...(mode === "desktop"
-      ? []
-      : [
-          VitePWA({
-            registerType: "prompt",
-            injectRegister: null,
-            includeAssets: ["icons/icon-192.png", "icons/icon-512.png"],
-            manifest: {
-              name: "Lyceum — your private learning space",
-              short_name: "Lyceum",
-              description: "An on-device-first, accessible study workspace.",
-              start_url: "/",
-              scope: "/",
-              display: "standalone",
-              background_color: "#101722",
-              theme_color: "#101722",
-              icons: [
-                {
-                  src: "/icons/icon-192.png",
-                  sizes: "192x192",
-                  type: "image/png",
-                  purpose: "any maskable",
-                },
-                {
-                  src: "/icons/icon-512.png",
-                  sizes: "512x512",
-                  type: "image/png",
-                  purpose: "any maskable",
-                },
-              ],
-            },
-            workbox: {
-              globPatterns: ["**/*.{js,css,html,svg,png,webmanifest}"],
-              globIgnores: ["**/*.map"],
-              maximumFileSizeToCacheInBytes: 2_000_000,
-              cleanupOutdatedCaches: true,
-              skipWaiting: false,
-              clientsClaim: false,
-              runtimeCaching: [],
-              navigateFallback: "/index.html",
-              navigateFallbackAllowlist: [/^\/$/, /^\/settings\/?$/],
-              navigateFallbackDenylist: [/^\/(?:api|auth|uploads|private|provider|sync)(?:\/|$)/],
-            },
-          }),
-        ]),
   ],
   build: {
     outDir: "dist",
@@ -87,8 +97,6 @@ export default defineConfig(({ mode }) => ({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          // Keep the ICU formatter as a measured vendor chunk rather than
-          // growing the initial app module beyond the 500 kB warning limit.
           groups: [
             {
               name: "icu-runtime",

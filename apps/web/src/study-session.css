@@ -1,0 +1,607 @@
+/* Study session layout only. Surface optics, glass, buttons, typography and
+   stateful controls are actual packages/ui primitives and glass.css tokens. */
+.lyceum-study {
+  min-height: 100dvh;
+}
+.lyceum-study.lyceum-luminous-stage::before {
+  z-index: 0;
+  background: radial-gradient(ellipse at 20% 30%, var(--crystal-light-warm), transparent 49%),
+    radial-gradient(ellipse at 76% 48%, var(--crystal-light-cool), transparent 44%),
+    linear-gradient(115deg, transparent 13%, var(--crystal-light-white) 45%, transparent 72%);
+}
+.lyceum-study .rp-frame {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--space-5);
+}
+.study-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-height: 65px;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-pill);
+}
+.study-brand {
+  font-size: 1.55rem;
+  font-weight: 730;
+  letter-spacing: -.055em;
+  text-decoration: none;
+}
+.study-brand span {
+  color: var(--fidelity-button-label);
+}
+.study-navigation,
+.study-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.study-navigation {
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--crystal-control-fill);
+  border: 1px solid var(--glass-border);
+}
+.study-navigation a,
+.study-navigation span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  font-size: var(--type-sm);
+  text-decoration: none;
+  color: var(--text-2);
+}
+.study-navigation a:hover,
+.study-navigation span[aria-current="page"] {
+  color: var(--text-1);
+  background: var(--crystal-control-hover);
+}
+.study-topbar-right .lyceum-button {
+  min-height: var(--target-min);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+  white-space: nowrap;
+}
+.study-topbar-right svg,
+.study-actions svg,
+.study-note .lyceum-button svg {
+  width: 18px;
+  height: 18px;
+}
+.study-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  margin: var(--space-6) 0 var(--space-5);
+}
+.study-eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--text-2);
+  font-size: var(--type-xs);
+  font-weight: 620;
+  letter-spacing: .12em;
+}
+.study-intro h1 {
+  max-width: 900px;
+  margin: 0;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+  font-weight: 620;
+}
+.study-intro-copy {
+  margin: var(--space-2) 0 0;
+  color: var(--text-2);
+  font-size: var(--type-sm);
+}
+.study-session-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+  flex: 0 0 auto;
+  color: var(--text-2);
+  font-size: var(--type-xs);
+  letter-spacing: .08em;
+}
+.study-meta-number {
+  color: var(--text-1);
+  font-size: 2rem;
+  letter-spacing: -.035em;
+  font-weight: 560;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.study-meta-number small {
+  font-size: var(--type-sm);
+  color: var(--text-2);
+}
+.study-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.9fr) minmax(0, .98fr);
+  gap: var(--space-4);
+  align-items: stretch;
+}
+.study-grid > *,
+.study-transcript > * {
+  min-width: 0;
+}
+.study-lesson,
+.study-path,
+.study-note {
+  padding: var(--space-5);
+}
+.study-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 626px;
+  height: 626px;
+  overflow: visible;
+}
+.study-path,
+.study-note {
+  min-height: 626px;
+}
+.study-path-intro,
+.study-path-disclaimer {
+  color: var(--text-2);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+  margin: 0;
+}
+.study-path-disclaimer {
+  font-size: var(--type-xs);
+}
+.study-path-bottom {
+  margin-top: auto;
+  display: grid;
+  gap: var(--space-3);
+}
+.study-transcript {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-border-raised) transparent;
+}
+.study-transcript .lyceum-chat-bubble {
+  padding: var(--space-4);
+  border-radius: var(--radius-card);
+  max-width: 96%;
+}
+.study-transcript .lyceum-chat-bubble--tutor {
+  background: var(--crystal-sheen), var(--crystal-grain), var(--glass-fill);
+  border-color: var(--glass-border-raised);
+  box-shadow: var(--crystal-rim-shadow);
+}
+.study-transcript .lyceum-chat-bubble--learner {
+  align-self: flex-end;
+  max-width: 88%;
+}
+.study-transcript .lyceum-chat-bubble p {
+  margin: 0;
+  font-size: var(--type-sm);
+  line-height: var(--line-height-reading);
+}
+.study-transcript .lyceum-chat-bubble p + p {
+  margin-top: var(--space-2);
+}
+.study-composer {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+.study-panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.study-panel-head h2,
+.study-note h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+  font-weight: 610;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.study-panel-head .ui-chip {
+  margin-top: var(--space-1);
+  flex: 0 0 auto;
+}
+.study-expression {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  justify-content: space-between;
+  min-height: 72px;
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--glass-border-raised);
+  box-shadow: var(--crystal-rim-shadow);
+  background: var(--crystal-sheen), var(--crystal-grain), var(--glass-fill);
+  font-size: clamp(1.3rem, 1.9vw, 1.9rem);
+  font-weight: 540;
+  letter-spacing: -.028em;
+  font-variant-numeric: lining-nums;
+  overflow-wrap: anywhere;
+}
+.study-expression-caption {
+  flex: 0 0 auto;
+  color: var(--text-2);
+  font-size: var(--type-xs);
+  font-weight: 450;
+  letter-spacing: 0;
+  text-align: right;
+}
+.study-explanation {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--type-sm);
+  line-height: var(--line-height-reading);
+}
+.study-question-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--type-xs);
+  font-weight: 650;
+  letter-spacing: .095em;
+  margin-top: var(--space-1);
+}
+.study-question-icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 1px solid var(--glass-border-raised);
+  border-radius: var(--radius-pill);
+  background: var(--crystal-control-fill);
+}
+.study-question-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.study-question {
+  margin: 0;
+  font-size: var(--type-reading);
+  font-weight: 570;
+  line-height: 1.4;
+}
+.study-lesson .ui-input-field {
+  gap: var(--space-2);
+}
+.study-lesson .ui-input {
+  min-height: 52px;
+}
+.study-lesson .ui-input-label {
+  color: var(--text-2);
+}
+.study-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.study-actions .lyceum-button {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+.study-hint {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+}
+.study-hint-label {
+  display: block;
+  margin-bottom: var(--space-1);
+  color: var(--text-2);
+  font-size: var(--type-xs);
+  font-weight: 650;
+}
+.study-hint p,
+.study-feedback p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: var(--type-sm);
+}
+.study-feedback {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+}
+.study-feedback strong {
+  font-weight: 630;
+  color: var(--text-1);
+}
+.study-feedback[data-kind="guided"] {
+  border-color: var(--positive);
+}
+.study-feedback .study-worked-note {
+  color: var(--text-1);
+}
+.study-feedback .lyceum-chat-bubble {
+  padding: var(--space-3);
+  max-width: 94%;
+  margin: 0 0 0 auto;
+}
+.study-side {
+  display: grid;
+  grid-template-rows: minmax(0, 1.3fr) minmax(0, .88fr);
+  gap: var(--space-5);
+}
+.study-path {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.study-step-badge {
+  font-size: 1.65rem;
+  font-weight: 580;
+  white-space: nowrap;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.study-step-badge small {
+  color: var(--text-2);
+  font-size: var(--type-xs);
+}
+.study-segmented .lyceum-segmented-control__options {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.study-segmented .lyceum-segmented-control__option {
+  min-width: 0;
+  flex: 1;
+}
+.study-segmented .lyceum-segmented-control__label {
+  min-height: 40px;
+  padding-inline: 3px;
+  font-size: .69rem;
+  white-space: nowrap;
+}
+.study-steps {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.study-steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 60px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-control);
+  background: var(--crystal-control-fill);
+}
+.study-steps li[data-current="true"] {
+  border-color: var(--glass-border-raised);
+  box-shadow: var(--crystal-rim-shadow);
+  background: var(--crystal-control-hover);
+}
+.study-step-index {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 1px solid var(--glass-border-raised);
+  border-radius: 50%;
+  color: var(--text-2);
+  font-size: var(--type-xs);
+  font-variant-numeric: tabular-nums;
+}
+.study-steps li[data-current="true"] .study-step-index {
+  color: var(--text-1);
+  border-color: var(--glass-highlight);
+}
+.study-step-copy {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.study-step-copy strong {
+  font-size: var(--type-sm);
+  font-weight: 600;
+}
+.study-step-copy small,
+.study-step-status {
+  color: var(--text-2);
+  font-size: var(--type-xs);
+}
+.study-step-status {
+  white-space: nowrap;
+}
+.study-progress {
+  position: relative;
+  overflow: hidden;
+  height: 5px;
+  background: var(--glass-border-raised);
+  border-radius: var(--radius-pill);
+}
+.study-progress span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--crystal-neutral-bar);
+  transition: width var(--motion-base) ease-out;
+}
+.study-progress-caption {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--type-xs);
+}
+.study-note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  justify-content: flex-start;
+  min-height: 0;
+}
+.study-concept-card {
+  padding: var(--space-4);
+  display: grid;
+  gap: var(--space-3);
+  border-radius: var(--radius-card);
+}
+.study-concept-card p,
+.study-concept-example p {
+  font-size: var(--type-sm);
+  line-height: 1.5;
+  margin: 0;
+  color: var(--text-2);
+}
+.study-concept-example {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-1);
+}
+.study-concept-example strong {
+  color: var(--text-1);
+  font-weight: 620;
+  margin-right: var(--space-2);
+}
+.study-next {
+  margin-top: auto;
+}
+.study-note > p:not(.study-eyebrow) {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--type-sm);
+  line-height: 1.5;
+}
+.study-note-formula {
+  align-self: flex-start;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--glass-border-raised);
+  border-radius: var(--radius-chip);
+  box-shadow: var(--crystal-rim-shadow);
+  background: var(--crystal-control-fill);
+  font-size: var(--type-reading);
+  font-weight: 570;
+}
+.study-note .lyceum-button {
+  align-self: flex-start;
+  min-height: var(--target-min);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-4);
+}
+.study-caveat {
+  margin: var(--space-4) 0 0;
+  text-align: center;
+  color: var(--text-2);
+  font-size: var(--type-xs);
+}
+
+@media (max-width: 970px) {
+  .study-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+  .study-note {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+  .study-topbar {
+    gap: var(--space-3);
+  }
+  .study-navigation a,
+  .study-navigation span {
+    padding-inline: var(--space-3);
+  }
+}
+@media (max-width: 790px) {
+  .study-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .study-note {
+    grid-column: auto;
+  }
+  .study-lesson {
+    min-height: 0;
+    height: auto;
+    overflow: visible;
+  }
+  .study-path {
+    min-height: 0;
+  }
+  .study-note {
+    min-height: 0;
+  }
+  .study-navigation {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .lyceum-study .rp-frame {
+    padding-inline: var(--space-4);
+  }
+  .study-topbar {
+    padding-inline: var(--space-3);
+  }
+  .study-intro {
+    align-items: flex-start;
+  }
+  .study-session-meta {
+    display: none;
+  }
+  .study-intro h1 {
+    font-size: 1.9rem;
+  }
+  .study-topbar-right .lyceum-button {
+    padding-inline: var(--space-3);
+    font-size: var(--type-xs);
+  }
+  .study-lesson,
+  .study-path,
+  .study-note {
+    padding: var(--space-4);
+  }
+  .study-expression {
+    flex-wrap: wrap;
+  }
+  .study-actions .lyceum-button {
+    flex: 1 1 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-progress span {
+    transition: none;
+  }
+}
+:root[data-motion="off"] .study-progress span,
+:root[data-motion="reduced"] .study-progress span {
+  transition: none;
+}

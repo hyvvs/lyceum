@@ -1,0 +1,123 @@
+[
+  {
+    "name": "study-session-default-production",
+    "route": "/study",
+    "status": 200,
+    "kind": "fresh-built apps/web production preview",
+    "title": "Study session · Lyceum",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "expectedVisible": true,
+    "scrollWidth": 1440,
+    "paneBoxes": {
+      "study-path": {
+        "x": 32,
+        "y": 249.375,
+        "width": 341.21875,
+        "height": 626
+      },
+      "study-lesson": {
+        "x": 389.21875,
+        "y": 249.375,
+        "width": 661.546875,
+        "height": 626
+      },
+      "study-note": {
+        "x": 1066.765625,
+        "y": 249.375,
+        "width": 341.234375,
+        "height": 626
+      }
+    },
+    "errorCount": 0,
+    "externalRequests": []
+  },
+  {
+    "name": "study-session-mid-answer-production",
+    "route": "/study",
+    "status": 200,
+    "kind": "fresh-built apps/web production preview",
+    "title": "Study session · Lyceum",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "expectedVisible": true,
+    "scrollWidth": 1440,
+    "paneBoxes": {
+      "study-path": {
+        "x": 32,
+        "y": 249.375,
+        "width": 341.21875,
+        "height": 626
+      },
+      "study-lesson": {
+        "x": 389.21875,
+        "y": 249.375,
+        "width": 661.546875,
+        "height": 626
+      },
+      "study-note": {
+        "x": 1066.765625,
+        "y": 249.375,
+        "width": 341.234375,
+        "height": 626
+      }
+    },
+    "errorCount": 0,
+    "externalRequests": []
+  },
+  {
+    "name": "study-session-completed-production",
+    "route": "/study",
+    "status": 200,
+    "kind": "fresh-built apps/web production preview",
+    "title": "Study session · Lyceum",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "expectedVisible": true,
+    "scrollWidth": 1440,
+    "paneBoxes": {
+      "study-path": {
+        "x": 32,
+        "y": 249.375,
+        "width": 341.21875,
+        "height": 626
+      },
+      "study-lesson": {
+        "x": 389.21875,
+        "y": 249.375,
+        "width": 661.546875,
+        "height": 626
+      },
+      "study-note": {
+        "x": 1066.765625,
+        "y": 249.375,
+        "width": 341.234375,
+        "height": 626
+      }
+    },
+    "errorCount": 0,
+    "externalRequests": []
+  },
+  {
+    "name": "today-study-round-production",
+    "route": "/",
+    "status": 200,
+    "kind": "fresh-built apps/web production preview",
+    "title": "Today · Lyceum",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "expectedVisible": true,
+    "scrollWidth": 1440,
+    "paneBoxes": {},
+    "errorCount": 0,
+    "externalRequests": []
+  }
+]

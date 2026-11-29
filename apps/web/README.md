@@ -1,18 +1,23 @@
-# apps/web — M0-004 real browser shell (DRAFT)
+# apps/web — Today + Study application
 
-Runnable local-first Vite/React app with typed TanStack Router paths `/` (Today) and `/settings`, English/Spanish ICU strings, device-local validated appearance preferences, and a private diagnostic Web Worker with cancellation. This is **not a tutoring engine**: it cannot report mastery, sessions, provider connections or learning history that did not occur.
+The real browser and ordinary Tauri frontend render the owner-approved Today at `/` and a functional **local scripted guided Study session** at `/study`, using the same `@lyceum/ui` crystal components. Appearance settings open in Today's header. Unknown URLs display a not-found state. Unimplemented Sources, Plan, Models and Practice controls are **hidden**, not dead navigation. Storybook is a development surface only.
 
-From repository root after `corepack pnpm install --frozen-lockfile`:
+All headline metrics, mastery bars and session rows are clearly **Demo data**. Today `Start session` opens `/study`: three real plan/conversation/concept panes support local checkpoint selection, answers, pattern checks, hints and restart. These checks are **not** AI tutoring, real mathematical grading or persisted learner history. No source ingestion, model connection or stored learner evidence is implied.
 
-```text
-corepack pnpm --filter @lyceum/web dev
-corepack pnpm web:build
+From the repository root:
+
+```powershell
+corepack pnpm --filter @lyceum/web dev --port 5173
+corepack pnpm --filter @lyceum/web build
+corepack pnpm --filter @lyceum/web preview --port 4173 --strictPort
 corepack pnpm test:web
 corepack pnpm verify
+node scripts/capture-live-today.mjs http://127.0.0.1:5173
+node scripts/capture-live-today.mjs http://127.0.0.1:4173
 ```
 
-`pnpm test:web` builds **nothing**: run `pnpm web:build` first, then Playwright serves the real production app at `http://127.0.0.1:4173` and tests routes, keyboard, axe, worker, install metadata and genuine offline reload. The original Storybook tests remain a **separate** `pnpm storybook:build` then `pnpm test:ui` (141 stories/164 axe states). Set `LYCEUM_CAPTURE_WEB=1` on a screenshot evidence run to regenerate the four real desktop/mobile glass/solid PNGs in `docs/qa/m0-004-web-shell/`.
+The development server serves **current source**; preview serves the **last compiled** `apps/web/dist` production build. `pnpm test:web` requires a current production build, then exercises the application on 4173 in Chromium. Screenshots and browser evidence are saved under `docs/qa/m0-ui-fidelity/screens/`.
 
-PWA generated via `vite-plugin-pwa@2.0.0` caches **only the app shell and static assets** (no learner content, providers or runtime API response cache). Updates are opt-in. Original atmospheric CSS imagery is **temporary** for M0-004; the M0-019 licensed imagery pipeline, rendered-pixel contrast, M0-017 final visual fidelity, M0-018 motion and M0-020 WebView benchmarks are separate. See `docs/18-design-language-glass.md` and ADR-0008.
+**Browser PWA / native split (ADR-0010):** ordinary `pnpm web:build` generates a browser-only install manifest and Workbox service worker using the owner's already accepted `vite-plugin-pwa@2.0.0` and temporary exact scoped Workbox/glob override. The precache contains bounded same-origin static app assets (including the Cole WebP), no runtime caching of learner, provider, API or source data. Offline navigation to **Today and Study** is exercised in real Chromium; activation does not force a surprise reload. The SW's `legacy-cache-cleanup.js` removes only old `lyceum-*` Cache Storage names; it never clears SQLite/OPFS/IndexedDB or unrelated caches. Updates from older Workbox registrations need a real online update check; support/eviction limitations are still to be documented before release. Running `pnpm --filter @lyceum/web build --mode desktop` produces **no** `sw.js` or `manifest.webmanifest` and retains native CSP/IPC boundaries.
 
-**Approval boundary / blocker:** owner Audit #20 authorized the exact dependency/API scopes (including corrected `intl-messageformat@12.1.4`); the implementation PR remains DRAFT/UNMERGED until a fresh decision. Unrestricted `pnpm audit` currently finds **two moderate build-time Workbox transitive advisories** (glob 11.1.0, minimatch 10.2.6): do **not** ignore, override or substitute packages without explicit separate owner approval. M0-003 real AT, native Windows forced colors and applicable axe-incomplete manual signoff remain outstanding.
+The accepted Tauri security architecture, origin/request guards, and native capabilities remain unchanged. No installer or desktop binary was built or released by this web-only integration. Accessibility sign-off with real assistive technology and artwork license verification for external distribution remain separate approvals.

@@ -8,8 +8,8 @@
 | R2 | Math assumptions leak into core | Medium | High | Profile contract, boundary checks, early second-domain test | M1, M8 |
 | R3 | Small local models too weak for tutoring or structured output | High | High | Readiness test, feature availability table, tool-heavy design, honest messaging | M2 |
 | R4 | Pyodide/SymPy too slow or heavy in browser | Medium | High | M0 spike; lazy load; worker; desktop native Python sidecar fallback | M0, M3 |
-| R5 | OPFS SQLite performance or browser support gaps | Medium | Medium | M0 spike; IndexedDB fallback adapter behind the Storage port | M0 |
-| R6 | Account-based provider access unavailable or against terms | High | Medium | Official flows only; API-key-first UX; ADR-0006 gate | M2 |
+| R5 | OPFS SQLite support, eviction/quota, multi-tab contention or managed-file/database divergence | Medium | High | Worker ownership, staged recoverable file publication, explicit unsupported-browser/fallback decision, 100k-event and 100/1k/10k-material benchmarks; no silent memory fallback | M0, M5 |
+| R6 | Subscription sign-in may grant identity only, not inference, or cause unexpected separate charges | High | High | Official vendor-only GO/NO-GO in ADR-0006, separate inference and billing consent, no silent paid fallback, local/API-key alternatives | M2 |
 | R7 | Web CORS blocks direct provider calls | Medium | Medium | Desktop uses native HTTP; web offers optional local relay and documents per-provider support | M2 |
 | R8 | Open-ended grading unreliable | Medium | High | Rubrics, anchors, multi-pass, low-confidence flags, self-assessment fallback | M6 |
 | R9 | Readiness estimates miscalibrated | Medium | High | Show ranges, validate against real outcomes, recalibrate | M6 |

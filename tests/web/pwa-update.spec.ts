@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+﻿import { spawn } from "node:child_process";
 import { appendFileSync, cpSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, test } from "@playwright/test";
@@ -62,7 +62,7 @@ test("real service-worker A-to-B update waits for consent and preserves the old 
     ).toBe("unsubmitted local-only draft");
     // No surprise reload while the unsubmitted marker exists.
     await Promise.all([page.waitForEvent("load"), consent.click()]);
-    await expect(page.getByRole("heading", { name: "A clear place to begin." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Good evening, Alex" })).toBeVisible();
     expect(
       await page.evaluate(
         () => (window as Window & { lyceumUnsavedDraftMarker?: string }).lyceumUnsavedDraftMarker,
