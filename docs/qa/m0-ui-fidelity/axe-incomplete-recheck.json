@@ -1,0 +1,2164 @@
+[
+  {
+    "name": "select-closed",
+    "location": "http://127.0.0.1:6006/iframe.html?id=primitives-select--light&viewMode=story",
+    "passedRuleCount": 20,
+    "violationRuleCount": 0,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": ["label"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background gradient",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "12.0pt (16px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgGradient",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".lyceum-select__chevron"],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              {
+                "message": "Element content contains only non-text characters",
+                "data": {
+                  "messageKey": "nonBmp"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "select-open",
+    "location": "http://127.0.0.1:6006/iframe.html?id=primitives-select--light&viewMode=story",
+    "passedRuleCount": 23,
+    "violationRuleCount": 0,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "bypass",
+        "help": "Page must have means to bypass repeated blocks",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": ["html"],
+            "summary": "Fix any of the following:\n  No valid skip link found\n  Page does not have a heading\n  Page does not have a landmark region",
+            "any": [
+              {
+                "message": "No valid skip link found",
+                "data": null
+              },
+              {
+                "message": "Page does not have a heading",
+                "data": null
+              },
+              {
+                "message": "Page does not have a landmark region",
+                "data": null
+              }
+            ],
+            "all": [],
+            "none": []
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [".lyceum-select__indicator"],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              {
+                "message": "Element content contains only non-text characters",
+                "data": {
+                  "messageKey": "nonBmp"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "tooltip-open",
+    "location": "http://127.0.0.1:6006/iframe.html?id=primitives-tooltip--full-motion&viewMode=story",
+    "passedRuleCount": 22,
+    "violationRuleCount": 0,
+    "violations": [],
+    "incomplete": []
+  },
+  {
+    "name": "visually-hidden",
+    "location": "http://127.0.0.1:6006/iframe.html?id=primitives-visuallyhidden--default&viewMode=story",
+    "passedRuleCount": 16,
+    "violationRuleCount": 0,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "label-content-name-mismatch",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": ["button[aria-label=\"Reference help action\"]"],
+            "summary": "Fix any of the following:\n  Unable to determine if the visible text is part of the accessible name",
+            "any": [
+              {
+                "message": "Unable to determine if the visible text is part of the accessible name",
+                "data": null
+              }
+            ],
+            "all": [],
+            "none": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "today-production",
+    "location": "http://127.0.0.1:4173/",
+    "passedRuleCount": 22,
+    "violationRuleCount": 0,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [".rp-brand-word"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "18.6pt (24.8px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-brand-descriptor"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".is-active[aria-current=\"page\"][title=\"Today\"] > span"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["button[title=\"Study session\"] > span"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-demo-chip"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["h2"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-intro > div > p"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["fieldset > .is-selected"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["fieldset > button:nth-child(3)"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["fieldset > button:nth-child(4)"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(1) > .rp-fidelity-stat-top > .rp-fidelity-icon[aria-hidden=\"true\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              {
+                "message": "Element content contains only non-text characters",
+                "data": {
+                  "messageKey": "nonBmp"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(1) > .rp-fidelity-stat-top > .rp-fidelity-stat-context"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(1) > .rp-fidelity-stat-title"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(1) > .rp-fidelity-stat-value"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "24.0pt (32px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(1) > .rp-fidelity-stat-bottom > span"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(2) > .rp-fidelity-stat-top > .rp-fidelity-icon[aria-hidden=\"true\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              {
+                "message": "Element content contains only non-text characters",
+                "data": {
+                  "messageKey": "nonBmp"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(2) > .rp-fidelity-stat-top > .rp-fidelity-stat-context"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(2) > .rp-fidelity-stat-title"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(2) > .rp-fidelity-stat-value"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "24.0pt (32px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(2) > .rp-fidelity-stat-bottom > span"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(3) > .rp-fidelity-stat-top > .rp-fidelity-icon[aria-hidden=\"true\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              {
+                "message": "Element content contains only non-text characters",
+                "data": {
+                  "messageKey": "nonBmp"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(3) > .rp-fidelity-stat-top > .rp-fidelity-stat-context"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(3) > .rp-fidelity-stat-title"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(3) > .rp-fidelity-stat-value"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "24.0pt (32px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(3) > .rp-fidelity-stat-bottom > span"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(4) > .rp-fidelity-stat-top > .rp-fidelity-icon[aria-hidden=\"true\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              {
+                "message": "Element content contains only non-text characters",
+                "data": {
+                  "messageKey": "nonBmp"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(4) > .rp-fidelity-stat-top > .rp-fidelity-stat-context"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(4) > .rp-fidelity-stat-title"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(4) > .rp-fidelity-stat-value"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "24.0pt (32px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-stat.rp-fidelity-glass:nth-child(4) > .rp-fidelity-stat-bottom > span"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["#rp-mastery-heading"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "12.0pt (16px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-chart > .rp-fidelity-panel-head > div > p"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".rp-fidelity-chart > .rp-fidelity-panel-head > .rp-fidelity-panel-metadata"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-bar-column:nth-child(1) > span"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-bar-column:nth-child(2) > span"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-bar-column:nth-child(3) > span"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-bar-column:nth-child(4) > span"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-bar-column:nth-child(5) > span"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-bar-column:nth-child(6) > span"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["#rp-today-plan-heading"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "12.0pt (16px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-plan > .rp-fidelity-panel-head > div > p"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-plan > .rp-fidelity-panel-head > .rp-fidelity-panel-metadata"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".is-selected.rp-fidelity-task > .rp-fidelity-task-copy > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".is-selected.rp-fidelity-task > .rp-fidelity-task-copy > small"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-task:nth-child(2) > .rp-fidelity-task-copy > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-task:nth-child(2) > .rp-fidelity-task-copy > small"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-task:nth-child(3) > .rp-fidelity-task-copy > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-task:nth-child(3) > .rp-fidelity-task-copy > small"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-task:nth-child(4) > .rp-fidelity-task-copy > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".rp-fidelity-task:nth-child(4) > .rp-fidelity-task-copy > small"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a background image",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "bgImage",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "study-production",
+    "location": "http://127.0.0.1:4173/study",
+    "passedRuleCount": 23,
+    "violationRuleCount": 0,
+    "violations": [],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "impact": "serious",
+        "nodes": [
+          {
+            "target": [".study-brand"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "18.6pt (24.8px)",
+                  "fontWeight": "bold",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["nav > a[href=\"/\"]"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["span[aria-current=\"page\"]"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-topbar-right > .ui-chip[data-tone=\"neutral\"]"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["a[data-variant=\"secondary\"][href=\"/\"]"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-intro > div > .study-eyebrow"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["#study-title"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "32.4pt (43.2px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-intro-copy"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-meta-number"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "24.0pt (32px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-meta-number > small"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-session-meta > span:nth-child(2)"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-path > .study-panel-head > div > .study-eyebrow"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["#study-path-heading"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "18.4pt (24.48px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-step-badge"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "19.8pt (26.4px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-step-badge > small"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-path-intro"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["legend"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "12.0pt (16px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".lyceum-segmented-control__option:nth-child(1) > .lyceum-segmented-control__label"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "8.3pt (11.04px)",
+                  "fontWeight": "bold",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".lyceum-segmented-control__option:nth-child(1) > .lyceum-segmented-control__label > .lyceum-segmented-control__check[aria-hidden=\"true\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element content contains only non-text characters",
+            "any": [
+              {
+                "message": "Element content contains only non-text characters",
+                "data": {
+                  "messageKey": "nonBmp"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".lyceum-segmented-control__option:nth-child(2) > .lyceum-segmented-control__label"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "8.3pt (11.04px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              ".lyceum-segmented-control__option:nth-child(3) > .lyceum-segmented-control__label"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "8.3pt (11.04px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"true\"] > .study-step-index[aria-hidden=\"true\"]"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"true\"] > .study-step-copy > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"true\"] > .study-step-copy > small"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"true\"] > .study-step-status"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              "li[data-current=\"false\"]:nth-child(2) > .study-step-index[aria-hidden=\"true\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"false\"]:nth-child(2) > .study-step-copy > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"false\"]:nth-child(2) > .study-step-copy > small"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"false\"]:nth-child(2) > .study-step-status"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [
+              "li[data-current=\"false\"]:nth-child(3) > .study-step-index[aria-hidden=\"true\"]"
+            ],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"false\"]:nth-child(3) > .study-step-copy > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"false\"]:nth-child(3) > .study-step-copy > small"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["li[data-current=\"false\"]:nth-child(3) > .study-step-status"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-progress-caption"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-path-disclaimer"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".glass-raised > .study-panel-head > div > .study-eyebrow"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["#study-stage-heading"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "18.4pt (24.48px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-panel-head > .ui-chip[data-tone=\"neutral\"]"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["#_r_0_"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "bold",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".lyceum-chat-bubble__content > p:nth-child(1)"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["figure > span"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "20.5pt (27.36px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["figcaption"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-question"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".ui-input-label"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["#_r_1_"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["#_r_1_-description"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["button[data-variant=\"primary\"]"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["button:nth-child(2)"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-note > .study-eyebrow"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["#study-note-heading"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "18.4pt (24.48px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "3:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-note > p:nth-child(3)"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".lyceum-glass-card > .study-hint-label"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-note-formula"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "13.5pt (18px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".lyceum-glass-card > p"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-concept-example > .study-hint-label"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-concept-example > p:nth-child(2)"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["p:nth-child(2) > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-concept-example > p:nth-child(3)"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["p:nth-child(3) > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["p:nth-child(4)"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": ["p:nth-child(4) > strong"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          },
+          {
+            "target": [".study-next > button"],
+            "summary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element",
+            "any": [
+              {
+                "message": "Element's background color could not be determined due to a pseudo element",
+                "data": {
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "messageKey": "pseudoContent",
+                  "expectedContrastRatio": "4.5:1"
+                }
+              }
+            ],
+            "all": [],
+            "none": []
+          }
+        ]
+      }
+    ]
+  }
+]

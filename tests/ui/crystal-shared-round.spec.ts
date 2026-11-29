@@ -116,9 +116,20 @@ test("shared controls remain accessible on opaque high-contrast and mobile stage
   });
   await expect(page.getByRole("textbox", { name: "Learning goal" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const audit = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze();
+  let audit: Awaited<ReturnType<AxeBuilder["analyze"]>> | undefined;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      audit = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      break;
+    } catch (error) {
+      if (!String(error).includes("Axe is already running") || attempt === 2) throw error;
+      // Storybook's own a11y addon can overlap with an independent scan.
+      await page.waitForTimeout(350 * (attempt + 1));
+    }
+  }
+  if (!audit) throw new Error("Axe scan did not return a result");
   expect(
     audit.violations,
     JSON.stringify(

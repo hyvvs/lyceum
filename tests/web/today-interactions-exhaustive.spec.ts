@@ -17,11 +17,16 @@ test("Today supports a complete navigation, task, appearance and panel interacti
       })
       .map((item) => item.getAttribute("aria-label") ?? item.textContent?.trim() ?? ""),
   );
-  expect(visibleEnabled).toHaveLength(9);
+  expect(visibleEnabled).toHaveLength(13);
 
   const main = page.locator("#main-content");
   await page
     .getByRole("navigation", { name: "Main sections" })
+    .getByRole("button", { name: "Today" })
+    .click();
+  await expect(main).toBeFocused();
+  await page
+    .getByRole("navigation", { name: "Section shortcuts" })
     .getByRole("button", { name: "Today" })
     .click();
   await expect(main).toBeFocused();
@@ -59,7 +64,8 @@ test("Today supports a complete navigation, task, appearance and panel interacti
     await task.click();
     await expect(task).toHaveAttribute("aria-pressed", "true");
   }
-  await expect(page.getByRole("button", { name: "Start session" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { level: 1, name: "Today" })).toHaveCount(1);
+  await page.getByRole("button", { name: "Start session" }).click();
+  await expect(page.getByTestId("lyceum-study-session")).toBeVisible();
+  await expect(page).toHaveURL(/checkpoint=understand/);
   expect(errors).toEqual([]);
 });

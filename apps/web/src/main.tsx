@@ -5,6 +5,7 @@ import { I18nextProvider } from "react-i18next";
 import "@lyceum/ui/glass.css";
 import "./today-shell.css";
 import "./today-dashboard.css";
+import "./study-session.css";
 import { createTranslations } from "./i18n";
 import { applyPreferences, readPreferences } from "./preferences";
 import { ErrorScreen, router } from "./router";

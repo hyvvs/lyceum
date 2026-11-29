@@ -73,11 +73,13 @@ export function FidelityToday({
   goalDraft,
   onGoalChange,
   onSetup,
+  onOpenReading,
 }: {
   synthetic: boolean;
   goalDraft: string;
   onGoalChange: (text: string) => void;
   onSetup: () => void;
+  onOpenReading: (step: number) => void;
 }) {
   const [period, setPeriod] = useState<Period>("Week");
   const [selectedTask, setSelectedTask] = useState(0);
@@ -110,7 +112,7 @@ export function FidelityToday({
         </fieldset>
       </div>
 
-      <div className="rp-fidelity-stats" aria-label="Learning overview">
+      <section className="rp-fidelity-stats" aria-label="Learning overview">
         {demoMetrics.map((metric) => (
           <section className="rp-fidelity-glass rp-fidelity-stat" key={metric.label}>
             <div className="rp-fidelity-stat-top">
@@ -131,7 +133,7 @@ export function FidelityToday({
             </div>
           </section>
         ))}
-      </div>
+      </section>
 
       <div className="rp-fidelity-lower">
         <section
@@ -148,7 +150,7 @@ export function FidelityToday({
             </span>
           </div>
           {synthetic ? (
-            <div className="rp-fidelity-bars" aria-label="Demonstration mastery chart">
+            <section className="rp-fidelity-bars" aria-label="Demonstration mastery chart">
               {topics.map((topic) => (
                 <div className="rp-fidelity-bar-column" key={topic.name}>
                   <div className="rp-fidelity-bar-track">
@@ -164,7 +166,7 @@ export function FidelityToday({
                   <span>{topic.name}</span>
                 </div>
               ))}
-            </div>
+            </section>
           ) : (
             <div className="rp-fidelity-chart-empty">
               <p>No mastery measurements have been recorded.</p>
@@ -222,6 +224,13 @@ export function FidelityToday({
                   <Icon name="arrow" />
                 </button>
               ))}
+              <button
+                type="button"
+                className="rp-fidelity-start"
+                onClick={() => onOpenReading(demoPlan[selectedTask]?.step ?? 0)}
+              >
+                Start session <Icon name="arrow" />
+              </button>
             </div>
           ) : (
             <div className="rp-fidelity-plan-empty">

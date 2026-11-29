@@ -1,4 +1,5 @@
 import { Dock, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@lyceum/ui";
+import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "./icons";
@@ -6,7 +7,10 @@ import { usePreferences } from "./settings";
 import { FidelityToday } from "./today-dashboard";
 import { useDocumentTitle } from "./use-document-title";
 
-const sections = [{ id: "today", label: "Today", icon: "home" }] as const;
+const sections = [
+  { id: "today", label: "Today", icon: "home" },
+  { id: "study", label: "Study session", icon: "spark" },
+] as const;
 
 type Overlay = "settings" | null;
 
@@ -57,6 +61,7 @@ function PreferencesPanel() {
 
 export function TodayScreen() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   useDocumentTitle(t("navigation.today"));
   const { preferences } = usePreferences();
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -93,8 +98,12 @@ export function TodayScreen() {
       aria-current={id === "today" ? "page" : undefined}
       aria-label={compact ? label : undefined}
       title={label}
-      className="is-active"
+      className={id === "today" ? "is-active" : ""}
       onClick={() => {
+        if (id === "study") {
+          void navigate({ to: "/study", search: { checkpoint: "understand" } });
+          return;
+        }
         document.getElementById("main-content")?.focus();
         setOverlay(null);
       }}
@@ -117,7 +126,7 @@ export function TodayScreen() {
       </a>
       <div className="rp-frame">
         <header className="rp-header">
-          <div className="rp-brand" aria-label="Lyceum workspace">
+          <div className="rp-brand">
             <strong className="rp-brand-word">
               lyceum<span aria-hidden="true">.</span>
             </strong>
@@ -176,6 +185,10 @@ export function TodayScreen() {
             goalDraft={goalDraft}
             onGoalChange={setGoalDraft}
             onSetup={() => setOverlay("settings")}
+            onOpenReading={(step) => {
+              const checkpoint = step === 1 ? "apply" : step === 2 ? "reflect" : "understand";
+              void navigate({ to: "/study", search: { checkpoint } });
+            }}
           />
         </main>
       </div>

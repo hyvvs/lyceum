@@ -61,12 +61,13 @@ test("settings are part of the one shell, keyboard reachable, persisted locally"
   await expect(page.locator("html")).toHaveAttribute("data-transparency", "off");
 });
 
-test("unimplemented session has no actionable control", async ({ page }) => {
+test("live Study session opens from the implemented Today action", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Month" }).click();
   await expect(page.getByRole("button", { name: "Month" })).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByRole("button", { name: "Start session" })).toHaveCount(0);
-  await expect(page.getByRole("heading", { level: 1, name: "Today" })).toHaveCount(1);
+  await page.getByRole("button", { name: "Start session" }).click();
+  await expect(page).toHaveURL(/\/study\?checkpoint=understand/);
+  await expect(page.getByTestId("lyceum-study-session")).toBeVisible();
 });
 
 test("legacy Workbox cache and worker are retired rather than reused", async ({ page }) => {
@@ -90,7 +91,7 @@ test("responsive and contrast fallbacks keep real Today accessible", async ({ pa
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Good evening, Alex" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Section shortcuts" })).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Section shortcuts" })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(() => {
     document.documentElement.dataset.transparency = "off";
