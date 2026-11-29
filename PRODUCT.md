@@ -8,7 +8,7 @@ This record is distilled from the existing repository rules, task cards and expl
 
 web
 
-Lyceum has a React web/PWA surface and a Tauri v2 wrapper for Windows/macOS. The current owner-reviewed liquid-crystal design is an **isolated visual prototype**, not the production application.
+Lyceum has a React web/PWA surface and a Tauri v2 wrapper for Windows/macOS. The owner-approved **production Today** on `m0/ui-fidelity` defines its visual identity. The earlier isolated liquid-crystal prototype was superseded by this actual app surface.
 
 ## Users
 
@@ -20,7 +20,7 @@ A local-first, model-agnostic mastery tutor. The learner's next useful action sh
 
 ## Operating Context
 
-The proposed application will eventually manage learner goals, sources, study sessions, and review. Currently the visual fixture exercises Today, Sources, Reading and Setup, with optional **explicitly synthetic** example materials and reading. Those are not actual imported sources, saved sessions, measured mastery or connected model accounts.
+The proposed application will eventually manage learner goals, sources, study sessions, and review. Today currently displays **Demo data**; the implemented three-pane Study route provides local scripted guidance but no provider connection, persistent learner data, imported sources or real model-based verification. Old Sources/Reading/Setup visual fixtures are development-only, not user-facing routes.
 
 ## Capabilities and Constraints
 
@@ -29,13 +29,13 @@ The proposed application will eventually manage learner goals, sources, study se
 - Treat source material and model responses as untrusted. Never invent mastery or citations.
 - Preserve accessible keyboard, touch, RTL, high-contrast, reduced-motion and reduced-transparency paths.
 - Design for browser Chromium and native Windows WebView2 without implying physical performance or release acceptance from screenshot evidence.
-- No new persistent storage or provider implementation in the visual prototype; M0-007 remains deferred.
+- Persistent storage (M0-007) and provider capabilities are separately scoped roadmap work; an unfinished visual screen does **not** block unrelated engineering. Published architecture, shared `Storage` and provider policy, independent security/technical reviews and release gates remain binding.
 
 ## Brand Commitments
 
 - Name: **Lyceum**.
 - The owner has explicitly requested a **modern, elegant liquid-crystal / liquid-glass learning workspace** with fluid, natural, interrupted and reversible motion.
-- The owner has rejected the existing visual composition as generic and instructed a full visual replacement. Reference videos are material and movement inspiration only, not a layout to copy.
+- The owner approved the real Today as the primary visual reference. Earlier rejected dashboards/prototypes must not replace it. Reference videos remain historical material/motion inspiration only, not a layout to copy.
 - Focused reading must remain legible and relatively opaque. Decorative ambient animation must not disturb study.
 
 ## Evidence on Hand

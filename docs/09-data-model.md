@@ -53,6 +53,8 @@ Rubric         { id, criteria[{name, levels[{points, descriptor, anchor?}]}] }
 ExamDefinition { id, blueprintId, itemRefs[{itemId, seed?}], createdAt }
 ```
 
+**M0-007/M5 document identity refinement:** The `Material` line above is an early conceptual sketch, **not** a new migration schema, a path accessible to the UI, or a one-material-one-subject rule. A stable logical material ID is independent of filename/path; multiple subject references point to the same library-local original identity, verified by streaming SHA-256 and size. Record the original filename, detected/validated media type, per-subject references, immutable replacement/version provenance, binary integrity state and **opaque managed storage key**; only the platform-specific private binary service (desktop filesystem or browser OPFS worker) may resolve it. Dedup is local to one learner/library, not across users. Replacement creates a new authoritative version and invalidates *active* derived indexes for the superseded version while historically retained citation anchors still refer to their original version. Explicit deletion tombstones references, invalidates derived chunks/embeddings/search, and deletes physical originals **only when no live references remain**; a deleted source citation must show an unavailable state instead of silently pointing to a newer version. The staged-file/SQLite reconciliation described in `docs/02` is required before marking any import committed. Full extraction/indexing remains M5.
+
 ## 4. Projections (derived, rebuildable)
 
 ```
@@ -71,17 +73,19 @@ Each projection stores `asOfSeq` (last event folded) and `algoVersion` so stalen
 
 ## 5. Migrations and versioning
 
-- Schema migrations are forward-only SQL files with a test that migrates snapshot databases from every released version.
+- Schema migrations are forward-only SQL files, recorded in a committed version; tests migrate snapshot databases from every released version and verify rollback of a failing upgrade.
 - Event versions upcast on read; content records carry `schemaVersion`.
 - Export bundles carry `formatVersion`; the importer supports all prior versions.
+- SQLite upgrades are idempotent and recoverable; test corrupt/incomplete upgrades, the selected journal mode's restart behavior and repeated opens. Do not equate an empty test database with released-snapshot coverage.
 
 ## 6. Export and import format ("you own your data")
 
-A zip: `manifest.json` (format version, app version, counts, hashes), `events.jsonl`, `content/` (graphs, items, rubrics, blueprints as JSON), `materials/` (originals, optional), `settings.json`. **Never includes keys or secrets.** Import is idempotent (deduplicates by id and hash) and validates every record. Provide a round-trip test: export, wipe, import, rebuild projections, compare.
+A zip: `manifest.json` (format version, app version, counts, hashes), `events.jsonl`, `content/` (graphs, items, rubrics, blueprints as JSON), `materials/` (originals, optional), `settings.json`. **Never includes keys or secrets.** Implement bounded-memory streaming export and import for large libraries; preserve document/version identity, references, per-entry SHA-256, selected originals, authoritative learner records and integrity manifest. Import is idempotent (deduplicates by id and hash) and validates each record before publication; derived projections, embeddings and search indexes may be rebuilt. Test export, wipe, restore, reconstruction, tampering and interrupted import without losing the prior library.
 
 ## 7. Encryption and retention
 
 Optional database encryption with a passphrase-derived key (SQLCipher for native; an equivalent or file-level encryption on web). Retention controls: delete a subject, delete all data, delete materials only, or export first. Deleting a subject emits a local tombstone and removes content and derived data; events are removed from the local store on explicit user deletion (the append-only rule applies to normal operation, not user-requested erasure).
+**Future complete at-rest scope:** encryption, if enabled, must protect originals, extracted text, embeddings, indexes, staging/temp files, caches and portable backups **as well as SQLite**, with reviewed key storage and no custom cryptography. Do not claim encryption is already implemented. Reference-aware deletion also clears affected derived records and protects originals still referenced by other subjects. Clearly distinguish logical deletion, snapshots/backups still retained, and the limits of physical secure erasure on modern SSDs/OPFS; document sync tombstone propagation when optional M9 sync exists.
 
 ## 8. Identity
 

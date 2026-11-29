@@ -25,14 +25,14 @@ Some work parallelizes: M2 and M3 can run in parallel after M1 (separate package
 - `packages/ui` with the glass design language (docs/18): tokens and recipes, motion presets and primitives, backdrop pipeline, base components, Storybook with theme/backdrop/transparency/motion/contrast controls, theming (light, dark, high contrast), a11y and contrast-sampler test harness.
 - `packages/eval` with scenario runner skeleton, scripted fake provider, first 30 tutoring scenarios.
 - App shells: `apps/web` (Vite + React + routing + PWA manifest) and `apps/desktop` (Tauri v2 hello-world with keychain and SQLite proof).
-- `Storage` port with an in-memory implementation plus SQLite implementations (native and WASM/OPFS) passing a shared contract suite.
+- `Storage` port with an in-memory implementation plus SQLite implementations (native and WASM/OPFS) passing the **unchanged** shared contract suite; forward migrations, real restart recovery, and separately managed streaming original-file integrity (no M5 extraction).
 - **Pedagogy prototype study:** run the tutoring flow (diagnostic, hint ladder, practice, mini-mock) on an existing chat model with 5 to 10 real students; collect what worked and what confused them. Output: a findings note that adjusts docs 06 and 11.
 - ADRs 0001 to 0006 accepted; `docs/STATUS.md` active.
 
 **Acceptance criteria**
 - Fresh clone to green `pnpm verify` in under 10 minutes.
 - Web shell and desktop shell both render a themed hello screen and persist an event across restart.
-- Storage contract suite passes on all three implementations.
+- Storage contract suite passes on all three implementations, forward migrations/released snapshots recover, 100,000 synthetic event append p95 <10ms on recorded reference hardware, and 100/1,000/10,000 material-metadata tiers exercise bounded memory and indexed access. Browser OPFS support/quota/fallback outcomes recorded honestly.
 - Study findings documented.
 
 **Exit gates:** CI green; ADRs merged; the four riskiest questions (local model viability, Pyodide SymPy load time and correctness, OPFS SQLite performance, glass/backdrop-filter performance on each webview) each have a written spike result.
@@ -72,7 +72,7 @@ Some work parallelizes: M2 and M3 can run in parallel after M1 (separate package
 - Adapters: Anthropic, OpenAI, Gemini/Vertex, Azure OpenAI, Bedrock, OpenRouter helpers, Ollama native helpers, generic OpenAI-compatible (exists), generic Anthropic-compatible.
 - `generateObject` structured-output ladder with repair loop and parse fuzzing.
 - Key vault: desktop OS keychain; web encrypted vault; per-provider base-URL binding; panic wipe.
-- Provider management UI: add/test/remove, capability display, tier routing, data-destination badges, local-only mode, usage ledger.
+- Provider management UI: add/test/remove, capability display, tier routing, data-destination and billing-mode badges, local-only mode, usage ledger. M2-014 investigates official subscription-account eligibility and M2-015 implements only a separately reviewed/human-approved adapter; identity does not imply inference or included credits.
 - Local: server auto-detection, Ollama model management, **embedded llama.cpp runtime** on desktop with model manager, hardware detection, checksum verification, grammar-constrained decoding.
 - Embedding adapter with local default.
 - Model readiness test (certification) and per-feature availability table.
@@ -82,7 +82,7 @@ Some work parallelizes: M2 and M3 can run in parallel after M1 (separate package
 - All adapters pass the same contract suite (completion, streaming, abort, errors, usage, structured output).
 - A learner can run the full readiness test on (a) a cloud key, (b) a local Ollama model, (c) an embedded GGUF model, with sensible results.
 - Keys never appear in logs, exports, or events (automated scan test).
-- Switching providers mid-session works without data loss.
+- Switching providers mid-session works without data loss and never silently changes consented billing mode; an exhausted allowance cannot trigger separately paid API/credits/background requests without explicit authorization.
 
 **Exit gates:** security review of key handling; fault-injection tests green; official-flow status for account-based providers documented in ADR-0006 (adapter only if an official flow exists and terms confirmed by a human).
 
@@ -138,8 +138,8 @@ Some work parallelizes: M2 and M3 can run in parallel after M1 (separate package
 **Goal:** make it theirs: course-aligned learning from the learner's own materials.
 
 **Deliverables**
-- Ingestion pipeline (docs/08): PDFs, slides, docs, images (OCR), web pages, past papers.
-- Local embeddings and hybrid retrieval; anchors and click-through citations.
+- Ingestion pipeline (docs/08): PDFs, slides, docs, images (OCR), lecture audio/video/transcripts where separately authorized, web pages, past papers; durable cancel/resume stage checkpoints.
+- Local embeddings retaining model/version/dimension and incremental rebuildable hybrid retrieval; version-specific slide/page/time/region anchors and click-through citations to retained originals.
 - Concept-graph builder with validation, audit, provenance, and the review/edit screen.
 - Source modes (materials only, materials first, open), gap-fill labeling, conflict handling, coverage report.
 - Exam blueprint extraction from past papers.
@@ -148,7 +148,7 @@ Some work parallelizes: M2 and M3 can run in parallel after M1 (separate package
 **Acceptance criteria**
 - Coverage report matches a human-labeled gold set within agreed tolerance on three real courses.
 - In materials-only mode, the tutor never uses outside content (eval-verified); gap-fill is always labeled.
-- Ingestion survives corrupt, huge, and password-protected files gracefully.
+- Ingestion survives corrupt, huge, and password-protected files gracefully; replacing/deleting a source invalidates affected derived indexes without breaking other references or falsely relabeling historical citations. Benchmarks measure substantial extracted text and indexes separately from M0 metadata.
 
 **Exit gates:** privacy review (materials never leave the device unless sent to a configured provider, and the UI says so); a11y of the review screen.
 
@@ -182,7 +182,7 @@ Some work parallelizes: M2 and M3 can run in parallel after M1 (separate package
 
 **Deliverables**
 - Handwriting photo feedback (line-by-line), calibration dashboard and coaching, visuals and interactive widgets, cheat sheets and decks export.
-- Experimental in-browser local runtime; any officially available account-based providers (gated).
+- Experimental in-browser local runtime; expansion/polish of separately approved M2 delegated-provider integrations (not a duplicate initial implementation milestone).
 - Desktop packaging for macOS, Windows, Linux with signed, auto-updating builds; web PWA hardening.
 - Full accessibility audit (including assistive-tech testing with real users), localization scaffolding, high-contrast and dyslexia options.
 - Performance tuning to budgets; startup and memory optimization.
@@ -211,7 +211,7 @@ Some work parallelizes: M2 and M3 can run in parallel after M1 (separate package
 
 ## M9. Expansion (ongoing)
 
-Optional sync (file/folder-based first, server optional); mobile apps; voice and conversation practice; simulations; teacher and parent views (consent-based); community library of concept graphs and item banks (rights-checked); opening the profile spec and schemas; more profiles; multilingual tutoring improvements.
+Optional sync (file/folder-based first, server optional) with portable material IDs/version conflicts and deletion propagation while local SQLite remains primary; mobile apps; voice and conversation practice; simulations; teacher and parent views (consent-based); community library of concept graphs and item banks (separate rights and access review); opening the profile spec and schemas; more profiles; multilingual tutoring improvements.
 
 ---
 

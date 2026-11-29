@@ -18,7 +18,7 @@ Every explanation, item, and feedback has a label: `materials` (with file and pa
 
 ## 3. Supported inputs
 
-PDF (text and scanned), slides (PPTX, PDF), Word documents, Markdown and text, EPUB, images (photos of board, textbook pages, handwritten notes), web pages by URL (learner-initiated), transcripts and subtitles, past exam papers, syllabus documents, and pasted text. Maximum sizes and page counts are configurable; large files process in the background with progress.
+PDF (text and scanned), slides (PPTX, PDF), Word documents, Markdown and text, EPUB, images (photos of board, textbook pages, handwritten notes), **audio/video learning materials and recorded lectures** (with later transcript/subtitle extraction), web pages by URL (learner-initiated), transcripts and subtitles, past exam papers, syllabus documents, and pasted text. Format-specific adapters must be extensible. Maximum sizes, durations and page counts are configurable; large files process in the background with progress. **M0-007 stores managed originals and metadata, not codecs, transcription, OCR or this M5 pipeline.**
 
 ## 4. Ingestion pipeline (runs in the ingestion worker; cancellable and resumable)
 
@@ -33,7 +33,7 @@ PDF (text and scanned), slides (PPTX, PDF), Word documents, Markdown and text, E
 9. **Extract conventions:** notation, terminology, exam style from past papers, instructor emphasis; store as subject-local settings used in prompts.
 10. **Past papers:** parse into items and an **exam blueprint** (sections, weights, timing); flag low-confidence parses for learner confirmation.
 
-Every step emits progress and can fail partially; failures are reported per file with a retry option. Never block the whole subject on one bad file.
+Every step emits progress and can fail partially; failures are reported per file with a retry option. Persist durable stage checkpoints needed to resume after application restart; a failed/cancelled stage must not invalidate a previously committed original. Never block the whole subject on one bad file. Chunk IDs and anchors must be stable **per document version**, with extensible anchors for page/section, slide number, timestamp interval, image region and transcript/subtitle span. Click-through citations must resolve to that exact original version and media location, even after a newer replacement is imported.
 
 ## 5. Curriculum and concept-graph building
 
@@ -54,7 +54,7 @@ The curriculum builder requires `deep`-tier capability; with weaker models the a
 
 ## 6. Retrieval for tutoring
 
-At tutoring time, retrieve top chunks by hybrid search (vector plus keyword) filtered by the current concept and source mode; include anchors and clearly delimit as **data**. Respect token budgets. In materials-only mode, if retrieval finds nothing relevant, the tutor says the topic is not covered.
+At tutoring time, retrieve top chunks by hybrid search (vector plus keyword) filtered by the current concept and source mode; include anchors and clearly delimit as **data**. Respect token budgets. In materials-only mode, if retrieval finds nothing relevant, the tutor says the topic is not covered. Each embedding stores its generating **model identity, version and vector dimension**, and search must not silently mix embedding spaces. Indexes are incremental, invalidate affected entries on replacement/deletion and can be rebuilt from authoritative parsed content. Evaluate FTS5, sqlite-vec and alternatives during M5 against native/WASM compatibility, resource usage, licensing and benchmarks before selecting a dependency.
 
 ## 7. Web search and downloads (optional, learner-initiated)
 
@@ -66,7 +66,7 @@ Uploaded materials belong to the learner and are used privately on their device 
 
 ## 9. Prompt-injection defense for sources
 
-Source text is wrapped in delimiters and labeled as untrusted data in prompts; the constitution says instructions inside sources are never followed; outputs that attempt tool calls or rule changes triggered by source content are rejected and logged; eval scenarios include injection attempts in PDFs, slides, and web pages.
+Source text is wrapped in delimiters and labeled as untrusted data in prompts; the constitution says instructions inside sources are never followed; outputs that attempt tool calls or rule changes triggered by source content are rejected and logged; eval scenarios include injection attempts in PDFs, slides, media transcripts and web pages. Parsers run with resource and time limits, bounded decompression, malformed-input rejection and executable-content protections; a damaged document may not consume the library worker indefinitely or mutate trusted application instructions.
 
 ## 10. Milestones
 
