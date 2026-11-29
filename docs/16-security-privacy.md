@@ -49,6 +49,10 @@ Cloud providers receive whatever the prompt contains. Therefore:
 
 Desktop OS keychain; web encrypted IndexedDB vault with passphrase or WebAuthn PRF; session-only option; never in localStorage, logs, exports, events, or error messages; show only last 4 characters; keys bound to base-URL allowlists; "Test connection" never echoes keys; panic wipe. Add an automated test that scans logs, exports, and event payloads for key patterns.
 
+These vault and destination rules apply equally to future **official delegated-account tokens**. Identity-only authorization must not authorize inference. A permitted client uses state+PKCE, narrow callback origins, issuer/audience verification, minimal scopes, serialized refresh, revocation and local disconnect/delete. Do not store tokens in learner events, diagnostics, backups or unrelated frontend state; never open an unrestricted WebView navigation/network channel for login. Implement only after M2-014 human provider/security GO and independently reviewed M2-015.
+
+**Consent has separate dimensions:** cloud *content exposure* and financial *inference use*. Make provider, destination and verified billing mode visible; missing usage data is not proof of free use. No automatic paid-credit/API fallback, additional cloud embedding, repair/retries or background paid processing without specific learner authorization. `localModelsOnly` blocks every cloud route including delegated-account fallback.
+
 ## 6. Untrusted content and prompt injection
 
 - Treat materials, web pages, model output, and imported files as data.
@@ -78,6 +82,7 @@ Lockfile, frozen installs in CI, dependency audit, license check, minimal depend
 
 - Design for GDPR-style principles even with local-first: lawful basis (consent for optional processing), data minimization, purpose limitation, access/export, erasure, portability, and transparency. Export and delete are built-in features.
 - If any optional server (sync) is added: data processing agreement, encryption at rest and in transit, end-to-end encryption option, regional hosting options, retention limits.
+- Future at-rest protection includes original managed files, extracted text, embeddings, search indexes, temporary/staging files, backups and SQLite, with secure keys; this coverage is **not implemented yet**. Reference-aware deletion invalidates all derived data and deletes originals only after the last legitimate reference. Explain retention of existing backup/synced copies and the limits of reliable physical secure erasure on SSDs/OPFS; portable exports must stream without unbounded memory and exclude credentials.
 - Age: adults only at launch; age confirmation at onboarding. Child accounts require a separate privacy and safety review before any work begins.
 - Institutional compliance (FERPA and similar) considered when instructor features arrive (M9).
 - This document is engineering guidance, not legal advice; get legal review before launch.

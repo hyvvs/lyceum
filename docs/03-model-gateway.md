@@ -8,7 +8,7 @@ The gateway lets the learner power Lyceum with **any** model: cloud keys, OpenAI
 |---|---|---|---|
 | **Anthropic (Claude)** | Native adapter (Messages API) | API key | M2 |
 | **OpenAI** | Native adapter (Responses and/or Chat Completions) | API key | M2 |
-| **ChatGPT / Claude consumer accounts** | Only via an *official* third-party sign-in flow if the vendor offers one. See section 6. | Official OAuth only | Gated, see ADR-0006 |
+| **Eligible ChatGPT / Claude subscriptions** | Official delegated identity and separately permitted inference; never assume included billing or entitlement. See section 6. | Official provider flow, gated | M2-014 investigation; M2-015 implementation only after human GO |
 | **Google Gemini / Vertex AI** | Native adapter | API key / OAuth | M2 |
 | **Azure OpenAI** | Adapter (deployment-based URLs, API version) | Key / Entra ID | M2 |
 | **AWS Bedrock** | Adapter (SigV4 signing) | AWS credentials | M2 |
@@ -86,6 +86,14 @@ The learner wants to connect "ChatGPT accounts directly." Here is the rule, and 
 
 Terms and offerings change. **Do not assume anything about a vendor's current policy; check it at implementation time and record the result in the ADR.**
 
+### 6.1 Account-based inference and billing (2026-11-29 owner refinement)
+
+Connecting an external provider identity **does not** create a Lyceum account, authorize inference, or prove an eligible subscription allowance. Prioritize an existing eligible subscription where the provider explicitly permits Lyceum's registered client, platform and inference use, without promising unlimited/free use or API credits. Preserve API-key and local routes when eligibility fails or remains unknown.
+
+Keep distinct, visibly labeled routing/billing modes: local inference; verified free quota; included subscription allowance; included credits; **extra paid credits**; separately billable API/linked billing; and **unknown**. Report actual provider usage/limits only when supplied; never invent balances or treat unknown as free. On expiry, denied inference permission, credit exhaustion, limits or billing-mode changes, stop or request an **affirmative specific learner choice**. **Never silently switch into separately charged inference**—including retries, structured repair, cloud embeddings or background work—and never change provider/account without explicit consent. `localModelsOnly` forbids all cloud destinations and fallback routes.
+
+**M2-015 requires a separate human GO after M2-014.** A future official adapter must validate issuer/audience/claims, OAuth state+PKCE, callback origin, minimum scopes and separate inference grant; use system-browser authorization with narrowly scoped native/browser callbacks, secure vault, serialized refresh, revocation/disconnect, multiple accounts and destination binding. Never put tokens in events, diagnostic logs, exports, unrelated renderer state or URLs. No user-WebView cookie extraction, borrowed provider client credentials, unrestricted native request permissions or unconsented background charges. Denial tests must cover identity-only sign-in, exhausted allowance, expired/revoked authorization, wrong destination, account switching and local-only override. These are requirements, **not implemented capabilities**.
+
 ## 7. Key management
 
 | Platform | Storage | Notes |
@@ -146,5 +154,5 @@ Output: capability flags, a per-feature availability table (Full/Reduced/Unavail
 ## 12. Deliverables by milestone
 
 - **M0:** OpenAI-compatible adapter, registry, routing, tests (done in scaffold).
-- **M2:** all native adapters, `generateObject` ladder, key vault (desktop and web), provider management UI, local server detection, model manager and embedded runtime (desktop), embedding adapter, readiness test, privacy badges and local-only mode, contract test suite.
-- **M7:** experimental in-browser runtime; any officially available account-based flows (gated, per ADR-0006).
+- **M2:** all native adapters, `generateObject` ladder, key vault (desktop and web), provider management UI, local server detection, model manager and embedded runtime (desktop), embedding adapter, readiness test, privacy/billing badges and local-only mode, contract test suite; M2-014 official-account investigation and M2-015 delegated adapter only after Lyceum-specific human terms/security GO.
+- **M7:** experimental in-browser runtime; expansion/polish of already approved M2 account integrations, not a duplicate initial implementation or bypass of ADR-0006.
